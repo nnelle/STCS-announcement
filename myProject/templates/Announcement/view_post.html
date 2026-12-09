@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %} Update Announcement {% endblock%}
+
+{% block content %}
+<br><br><br><br>
+<div class="container1">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-left p-4 shadow" style="border-radius: 8px; background-color: #ffffff;">
+            <div><strong>Title: </strong>{{ announcement.title }}</div><br>
+            <div><strong>Author: </strong>{{ announcement.author }}</div><br>
+            <div><strong>Posted Date: </strong>{{ announcement.date }}</div><br>
+            <div><strong>Post: </strong>{{ announcement.body }}</div><br>
+        
+            <a href="{% url 'index' %}" class="back-link">
+                <button class="btn btn-secondary">Back to Home</button>
+            </a>
+    </div>
+</div>
+</div>
+</div><br> 
+{% endblock %} 

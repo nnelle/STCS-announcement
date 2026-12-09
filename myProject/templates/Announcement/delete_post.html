@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %} Delete Announcement {% endblock%}
+
+{% block content %}
+<br><br><br>
+<div class="container1">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-center p-4 shadow" style="border-radius: 8px; background-color: #ffffff;margin: 111px">
+                <h3>Delete: {{ announcement.title }}</h3><br>
+                <div class="form-group">
+                    <form method="POST">
+                        {% csrf_token %}
+                        <div>Are you sure you want to delete the post?</div><br>
+                        <button class="btn btn-danger">Delete</button>
+                        <br><br>
+
+                        <a href="{% url 'index' %}" class="back-link">Back to Home </a>
+                    </form>    
+                </div>    
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

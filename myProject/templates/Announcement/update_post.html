@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %} Update Announcement {% endblock %}
+
+{% block content %}
+<br><br><br><br>
+<div class="container1">
+    <div class="row justify-content-center">
+        <div class="col-md-6 text-left p-4 shadow" style="border-radius: 8px; background-color: #ffffff;">
+            <h1>Update Post</h1>
+            <div class="form-group">
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button class="btn btn-secondary mt-3">Update</button>
+                </form>
+            </div>    
+        </div>
+    </div>
+</div><br>
+{% endblock %}

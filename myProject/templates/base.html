@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+    <!-- Mobile Metas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Site Metas -->
+    <title>
+        {% block title %}
+            School of Tech & Computer Studies
+        {% endblock %}
+    </title>
+
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+    <meta name="author" content="">
+
+    <!-- Site Icons -->
+    <link rel="shortcut icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="{% static 'css/bootstrap.min.css' %}">
+
+    <!-- Pogo Slider CSS -->
+    <link rel="stylesheet" href="{% static 'css/pogo-slider.min.css' %}">
+
+    <!-- Site CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <!-- Responsive CSS -->
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/custom.css' %}">
+
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+</head>
+
+<body id="home" data-spy="scroll" data-target="#navbar-wd" data-offset="98">
+
+    <!-- LOADER -->
+    <div id="preloader">
+        <div class="loader">
+            <img src="{% static 'images/loader.gif' %}" alt="Loading">
+        </div>
+    </div>
+    <!-- END LOADER -->
+
+    <!-- HEADER -->
+    <header class="top-header">
+
+        <nav class="navbar header-nav navbar-expand-lg">
+
+            <div class="container-fluid">
+
+                <a class="navbar-brand" href="{% url 'index' %}">
+                    <img src="{% static 'images/STCSlogo.png' %}" alt="STCS Logo">
+                </a>
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-toggle="collapse"
+                        data-target="#navbar-wd"
+                        aria-controls="navbar-wd"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </button>
+
+                <div class="collapse navbar-collapse justify-content-end"
+                     id="navbar-wd">
+
+                    <ul class="navbar-nav">
+
+                        <!-- Public Navigation -->
+                        <li><a class="nav-link" href="{% url 'index' %}">Home</a></li>
+                        <li><a class="nav-link" href="#">About</a></li>
+                        <li><a class="nav-link" href="#">Courses</a></li>
+                        <li><a class="nav-link" href="#">Research</a></li>
+
+                        <!-- Admin-only Navigation -->
+                        {% if user.is_authenticated and user.is_staff %}
+
+                            <li>
+                                <a class="nav-link"
+                                   href="{% url 'add_post' %}">
+                                    Add Post
+                                </a>
+                            </li>
+
+                        {% endif %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+    <!-- END HEADER -->
+
+
+    <!-- PAGE CONTENT -->
+    {% block content %}
+
+    {% endblock %}
+    <!-- END PAGE CONTENT -->
+
+
+    <!-- FOOTER -->
+    <div class="footer">
+
+        <div class="container1">
+
+            <div class="row">
+
+                <div class="col-12">
+
+                    <p class="crp">
+                        © Copyrights 2024 design by BScs 2C
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- END FOOTER -->
+
+
+    <!-- SCROLL TO TOP -->
+    <a href="#" id="scroll-to-top" class="hvr-radial-out">
+        <i class="fa fa-angle-up"></i>
+    </a>
+
+
+    <!-- ALL JS FILES -->
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    <script src="{% static 'js/popper.min.js' %}"></script>
+    <script src="{% static 'js/bootstrap.min.js' %}"></script>
+
+    <!-- ALL PLUGINS -->
+    <script src="{% static 'js/jquery.magnific-popup.min.js' %}"></script>
+    <script src="{% static 'js/jquery.pogo-slider.min.js' %}"></script>
+    <script src="{% static 'js/slider-index.js' %}"></script>
+    <script src="{% static 'js/smoothscroll.js' %}"></script>
+    <script src="{% static 'js/form-validator.min.js' %}"></script>
+    <script src="{% static 'js/contact-form-script.js' %}"></script>
+    <script src="{% static 'js/isotope.min.js' %}"></script>
+    <script src="{% static 'js/images-loded.min.js' %}"></script>
+    <script src="{% static 'js/custom.js' %}"></script>
+
+
+    <!-- COUNTER JS -->
+    <script>
+
+        (function ($) {
+
+            $.fn.countTo = function (options) {
+
+                options = options || {};
+
+                return $(this).each(function () {
+
+                    var settings = $.extend(
+                        {},
+                        $.fn.countTo.defaults,
+                        {
+                            from: $(this).data('from'),
+                            to: $(this).data('to'),
+                            speed: $(this).data('speed'),
+                            refreshInterval: $(this).data('refresh-interval'),
+                            decimals: $(this).data('decimals')
+                        },
+                        options
+                    );
+
+                    var loops = Math.ceil(
+                        settings.speed / settings.refreshInterval
+                    );
+
+                    var increment =
+                        (settings.to - settings.from) / loops;
+
+                    var self = this;
+                    var $self = $(this);
+
+                    var loopCount = 0;
+                    var value = settings.from;
+
+                    var data = $self.data('countTo') || {};
+
+                    $self.data('countTo', data);
+
+                    if (data.interval) {
+                        clearInterval(data.interval);
+                    }
+
+                    data.interval = setInterval(
+                        updateTimer,
+                        settings.refreshInterval
+                    );
+
+                    render(value);
+
+                    function updateTimer() {
+
+                        value += increment;
+                        loopCount++;
+
+                        render(value);
+
+                        if (typeof settings.onUpdate == 'function') {
+                            settings.onUpdate.call(self, value);
+                        }
+
+                        if (loopCount >= loops) {
+
+                            $self.removeData('countTo');
+
+                            clearInterval(data.interval);
+
+                            value = settings.to;
+
+                            if (typeof settings.onComplete == 'function') {
+                                settings.onComplete.call(self, value);
+                            }
+
+                        }
+
+                    }
+
+                    function render(value) {
+
+                        var formattedValue =
+                            settings.formatter.call(self, value, settings);
+
+                        $self.html(formattedValue);
+
+                    }
+
+                });
+
+            };
+
+
+            $.fn.countTo.defaults = {
+
+                from: 0,
+                to: 0,
+                speed: 1000,
+                refreshInterval: 100,
+                decimals: 0,
+                formatter: formatter,
+                onUpdate: null,
+                onComplete: null
+
+            };
+
+
+            function formatter(value, settings) {
+
+                return value.toFixed(settings.decimals);
+
+            }
+
+        }(jQuery));
+
+
+        jQuery(function ($) {
+
+            $('.count-number').data('countToOptions', {
+
+                formatter: function (value, options) {
+
+                    return value.toFixed(options.decimals)
+                        .replace(/\B(?=(?:\d{3})+(?!\d))/g, ',');
+
+                }
+
+            });
+
+
+            $('.timer').each(count);
+
+
+            function count(options) {
+
+                var $this = $(this);
+
+                options = $.extend(
+                    {},
+                    options || {},
+                    $this.data('countToOptions') || {}
+                );
+
+                $this.countTo(options);
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>
